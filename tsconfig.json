@@ -1,38 +1,45 @@
 {
-  "compilerOptions": {
-    // Enable latest features
-    "lib": ["ESNext", "DOM"],
-    "target": "ESNext",
-    "module": "ESNext",
-    "moduleDetection": "force",
-    "jsx": "react-jsx",
-    "allowJs": true,
+	// Visit https://aka.ms/tsconfig to read more about this file
+	"compilerOptions": {
+		// File Layout
+		"rootDir": "./src",
+		"outDir": "./build",
+		"paths": {
+			"~/*": ["./src/*"]
+		},
 
-    // Bundler mode
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
-    "resolveJsonModule": true,
-    "noEmit": true,
-    "outDir": "dist",
+		// Environment Settings
+		// See also https://aka.ms/tsconfig/module
+		"moduleResolution": "bundler",
+		"module": "esnext",
+		"target": "esnext",
+		"lib": ["esnext"],
+		"types": ["node"],
 
-    // Best practices
-    "strict": true,
-    "skipLibCheck": true,
-    "strictNullChecks": true,
-    "noFallthroughCasesInSwitch": true,
-    "declaration": false,
-    "baseUrl": ".",
-    "paths": {
-      "~/*": ["./src/*"]
-    },
+		// Other Outputs
+		"noEmit": true,
+		"sourceMap": false,
+		"declaration": true,
+		"declarationMap": true,
 
-    // Some stricter flags
-    "noUnusedLocals": false,
-    "noUnusedParameters": false,
-    "noPropertyAccessFromIndexSignature": false,
-    "noImplicitAny": true
-  },
-  "include": ["src"],
-  "exclude": ["node_modules"]
+		// Stricter Typechecking Options
+		"noUncheckedIndexedAccess": true,
+		"exactOptionalPropertyTypes": true,
+		"noImplicitAny": true,
+		"allowImportingTsExtensions": false,
+
+		// Style Options
+		"noImplicitReturns": true,
+		"noImplicitOverride": true,
+		"noFallthroughCasesInSwitch": true,
+
+		// Recommended Options
+		"strict": true,
+		"jsx": "react-jsx",
+		"verbatimModuleSyntax": true,
+		"isolatedModules": true,
+		"noUncheckedSideEffectImports": true,
+		"moduleDetection": "force",
+		"skipLibCheck": true
+	}
 }
