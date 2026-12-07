@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import {
 	type ChatInputCommandInteraction,
 	type ColorResolvable,
@@ -7,7 +8,7 @@ import { z } from "zod";
 
 export * from "./types";
 
-process.loadEnvFile();
+if (fs.existsSync(".env")) process.loadEnvFile(".env");
 
 const envSchema = z.object({
 	TOKEN: z
